@@ -6443,6 +6443,7 @@ namespace Route4MeSDK
         #endregion
 
         #endregion
+        public TimeSpan Timeout { get; set; } = TimeSpan.FromMinutes(30);
 
         private static List<int> ExtractIds(Address[] requestAddresses, Address[] responseAddresses)
         {
@@ -6578,7 +6579,7 @@ namespace Route4MeSDK
             try
             {
                 using (var httpClientHolder =
-                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority)))
+                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout))
                 {
                     switch (httpMethod)
                     {
@@ -6754,7 +6755,7 @@ namespace Route4MeSDK
             try
             {
                 using (var acquireHttpClientHolder =
-                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority)))
+                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout))
                 {
                     switch (httpMethod)
                     {
@@ -6958,7 +6959,7 @@ namespace Route4MeSDK
             try
             {
                 using (var httpClientHolder =
-                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority)))
+                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout))
                 {
                     switch (httpMethod)
                     {
@@ -7126,7 +7127,7 @@ namespace Route4MeSDK
             try
             {
                 using (var httpClientHolder =
-                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority)))
+                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout))
                 {
                     switch (httpMethod)
                     {

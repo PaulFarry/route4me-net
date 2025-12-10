@@ -25,6 +25,8 @@ namespace Route4MeSDKLibrary.Managers
             ApiKey = apiKey;
         }
 
+        public TimeSpan Timeout { get; set; } = TimeSpan.FromMinutes(30);
+
         public string GetStringResponseFromAPI(GenericParameters optimizationParameters,
             string url,
             HttpMethodType httpMethod,
@@ -151,7 +153,7 @@ namespace Route4MeSDKLibrary.Managers
             try
             {
                 using (var httpClientHolder =
-                       HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), v5 ? ApiKey : null))
+                       HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout, v5 ? ApiKey : null))
                 {
                     switch (httpMethod)
                     {
@@ -393,7 +395,7 @@ namespace Route4MeSDKLibrary.Managers
             try
             {
                 using (var httpClientHolder =
-                       HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), v5 ? ApiKey : null))
+                       HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout, v5 ? ApiKey : null))
                 {
                     switch (httpMethod)
                     {
