@@ -24,7 +24,7 @@ namespace Route4MeSDKLibrary
             new SequentialTimer(OnTimerCallback, TimeSpan.FromHours(2));
         }
 
-        public static HttpClientHolder AcquireHttpClientHolder(string baseAddress, TimeSpan timeout, string apiKey = null)
+        public static HttpClientHolder AcquireHttpClientHolder(string baseAddress, TimeSpan timeout, HttpMessageHandler handler, string apiKey = null)
         {
             lock (SyncRoot)
             {
@@ -37,7 +37,7 @@ namespace Route4MeSDKLibrary
                 }
                 else
                 {
-                    wrapper = new HttpClientWrapper(CreateHttpClient(baseAddress, timeout, apiKey));
+                    wrapper = new HttpClientWrapper(CreateHttpClient(baseAddress, timeout, handler, apiKey));
                     HttpClientWrappers.Add(baseAddress, wrapper);
                 }
 
@@ -57,9 +57,13 @@ namespace Route4MeSDKLibrary
             }
         }
 
-        private static HttpClient CreateHttpClient(string baseAddress, TimeSpan timeout, string apiKey = null)
+        private static HttpClient CreateHttpClient(string baseAddress, TimeSpan timeout, HttpMessageHandler messageHandler, string apiKey = null)
         {
-            var result = new HttpClient { BaseAddress = new Uri(baseAddress), Timeout = timeout };
+            var result = new HttpClient(messageHandler)
+            {
+                BaseAddress = new Uri(baseAddress),
+                Timeout = timeout
+            };
 
             result.DefaultRequestHeaders.Accept.Clear();
             result.DefaultRequestHeaders.ConnectionClose = false;

@@ -130,6 +130,9 @@ namespace Route4MeSDKLibrary.Managers
             return new Tuple<T, ResultResponse>(result.Item1, result.Item2);
         }
 
+        public HttpMessageHandler MessageHandler { get; set; } = new HttpClientHandler();
+
+
         protected async Task<Tuple<T, ResultResponse, string>> GetJsonObjectFromAPIAsync<T>(
             GenericParameters optimizationParameters,
             string url,
@@ -153,7 +156,7 @@ namespace Route4MeSDKLibrary.Managers
             try
             {
                 using (var httpClientHolder =
-                       HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout, v5 ? ApiKey : null))
+                       HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout, MessageHandler, v5 ? ApiKey : null))
                 {
                     switch (httpMethod)
                     {
@@ -395,7 +398,7 @@ namespace Route4MeSDKLibrary.Managers
             try
             {
                 using (var httpClientHolder =
-                       HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout, v5 ? ApiKey : null))
+                       HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout, MessageHandler, v5 ? ApiKey : null))
                 {
                     switch (httpMethod)
                     {

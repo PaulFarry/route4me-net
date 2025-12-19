@@ -6445,6 +6445,8 @@ namespace Route4MeSDK
         #endregion
         public TimeSpan Timeout { get; set; } = TimeSpan.FromMinutes(30);
 
+        public HttpMessageHandler MessageHandler { get; set; } = new HttpClientHandler();
+
         private static List<int> ExtractIds(Address[] requestAddresses, Address[] responseAddresses)
         {
             var result = new List<int>();
@@ -6579,7 +6581,7 @@ namespace Route4MeSDK
             try
             {
                 using (var httpClientHolder =
-                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout))
+                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout, MessageHandler))
                 {
                     switch (httpMethod)
                     {
@@ -6625,18 +6627,18 @@ namespace Route4MeSDK
                                 }
                                 else if (isDelete)
                                 {
-                                    var request = new HttpRequestMessage
-                                    {
-                                        Content = content,
-                                        Method = HttpMethod.Delete,
-                                        RequestUri = new Uri(uri.PathAndQuery, UriKind.Relative)
-                                    };
+                                var request = new HttpRequestMessage
+                                {
+                                    Content = content,
+                                    Method = HttpMethod.Delete,
+                                    RequestUri = new Uri(uri.PathAndQuery, UriKind.Relative)
+                                };
                                     response = await httpClientHolder.HttpClient.SendAsync(request).ConfigureAwait(false);
                                 }
                                 else
                                 {
                                     response = await httpClientHolder.HttpClient.PostAsync(uri.PathAndQuery, content)
-                                        .ConfigureAwait(false);
+                                    .ConfigureAwait(false);
                                 }
 
                                 // Check if successful
@@ -6755,7 +6757,7 @@ namespace Route4MeSDK
             try
             {
                 using (var acquireHttpClientHolder =
-                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout))
+                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout, MessageHandler))
                 {
                     switch (httpMethod)
                     {
@@ -6959,7 +6961,7 @@ namespace Route4MeSDK
             try
             {
                 using (var httpClientHolder =
-                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout))
+                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout, MessageHandler))
                 {
                     switch (httpMethod)
                     {
@@ -7127,7 +7129,7 @@ namespace Route4MeSDK
             try
             {
                 using (var httpClientHolder =
-                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout))
+                    HttpClientHolderManager.AcquireHttpClientHolder(uri.GetLeftPart(UriPartial.Authority), Timeout, MessageHandler))
                 {
                     switch (httpMethod)
                     {
