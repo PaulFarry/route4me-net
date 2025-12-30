@@ -26,6 +26,13 @@ namespace Route4MeSDKLibrary
         /// </summary>
         public static TimeSpan RequestsTimeout { get; set; } = TimeSpan.FromSeconds(30);
 
+
+        /// <summary>
+        /// All httpRequests will use this HttpMessageHandler. Defaults to HttpClientHandler.
+        /// If the user doesn't set this value before making any API calls, this default will be used.
+        /// </summary>
+        public static HttpMessageHandler MessageHandler { get; set; } = new HttpClientHandler();
+
         static HttpClientHolderManager()
         {
             // ReSharper disable once ObjectCreationAsStatement
@@ -67,7 +74,11 @@ namespace Route4MeSDKLibrary
 
         private static HttpClient CreateHttpClient(string baseAddress, string apiKey = null)
         {
-            var result = new HttpClient { BaseAddress = new Uri(baseAddress), Timeout = RequestsTimeout };
+            var result = new HttpClient(Route4MeConfig.HttpMessageHandler)
+            {
+                BaseAddress = new Uri(baseAddress),
+                Timeout = RequestsTimeout
+            };
 
             result.DefaultRequestHeaders.Accept.Clear();
             result.DefaultRequestHeaders.ConnectionClose = false;

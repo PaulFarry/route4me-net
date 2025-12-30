@@ -1,4 +1,5 @@
 using System;
+using System.Net.Http;
 
 using Polly;
 
@@ -87,5 +88,16 @@ namespace Route4MeSDKLibrary
         ///     Useful for alerting and monitoring.
         /// </summary>
         public static Action<Exception, TimeSpan> OnCircuitBreakerOpen { get; set; }
+
+        /// <summary>
+        /// Enable the ability for the caller to supply a custom HttpMessageHandler.
+        /// To perform any additional activities across all http requests being made.
+        /// </summary>
+        public static HttpMessageHandler HttpMessageHandler
+        {
+            get => HttpClientHolderManager.MessageHandler;
+            set => HttpClientHolderManager.MessageHandler = value;
+        }
+
     }
 }
